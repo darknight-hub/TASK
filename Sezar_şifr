@@ -1,0 +1,43 @@
+alphabet = "abcdefghijklmnopqrstuvwxyz"
+
+while True:
+    print("\n1. Code")
+    print("2. DeCode")
+    print("3. Exit")
+
+    choice = input("Seçiminizi daxil edin (1/2/3): ")
+
+    if choice == "1":
+        text = input("Mətni daxil edin: ").lower()
+        k = int(input("K dəyərini daxil edin: "))
+        result = ""
+
+        for i in text:
+            if i in alphabet:
+                new_index = (alphabet.index(i) + k) % 26
+                result += alphabet[new_index]
+            else:
+                result += i
+
+        print("Şifrələnmiş mətn:", result)
+
+    elif choice == "2":
+        text = input("Şifrələnmiş mətni daxil edin: ").lower()
+        k = int(input("K dəyərini daxil edin: "))
+        result = ""
+
+        for i in text:
+            if i in alphabet:
+                new_index = (alphabet.index(i) - k) % 26
+                result += alphabet[new_index]
+            else:
+                result += i
+
+        print("Deşifrələnmiş mətn:", result)
+
+    elif choice == "3":
+        print("Proqram dayandırıldı.")
+        break
+
+    else:
+        print("Yanlış seçim etdiniz, yenidən cəhd edin.")
